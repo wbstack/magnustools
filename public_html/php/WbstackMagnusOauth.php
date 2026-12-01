@@ -35,14 +35,14 @@ class WbstackMagnusOauth {
 
         $requestUrl = 'http://'
             .self::platformApiBackendHost
-            .'/backend/getWikiHostsForDomain?domain='
-            .$_SERVER['SERVER_NAME'];
+            .'/backend/wiki/platformNginxInfo?domain='
+            .rawurlencode($_SERVER['SERVER_NAME']);
 
         $headers = get_headers($requestUrl, true);
 
         if (is_array($headers)) {
-            if (isset($headers['x-backend-host'])) {
-                $host = $headers['x-backend-host'];
+            if (isset($headers['x-mw-backend-host'])) {
+                $host = $headers['x-mw-backend-host'];
             }
         }
 
